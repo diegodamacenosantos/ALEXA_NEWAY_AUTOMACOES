@@ -63,6 +63,7 @@ O login fica salvo no arquivo do token e se renova sozinho.
 - Se a renovação for recusada com a sessão atual ainda funcionando, ela é mantida e o nó tenta de novo mais tarde.
 - Um comando recusado pela Amazon aparece como erro.
 - Guarda um histórico em `<arquivo>.historico.log` (quando caiu, por quê e como voltou, sem o token).
+- No histórico, cada comando que falha aparece com o tipo (volume, fala, skill ou comando de texto), o Echo, o tempo e o motivo. Respostas que chegam depois do limite de 20 s e avisos de nova tentativa da biblioteca (como limite de pedidos da Amazon) também são registrados. O texto falado não é gravado.
 - Grava o token com segurança e guarda a cópia anterior em `<arquivo>.bak`, usada se o principal estragar.
 - Confere a sessão a cada 5 minutos e renova ao detectar que caiu.
 - Os comandos esperam até 30 s a conta voltar, e repetem uma vez se a Amazon responder erro de autenticação.
