@@ -121,8 +121,8 @@ Faz a Alexa **falar** um texto.
 
 **Volume da fala.** Quando o nó é acionado:
 
-1. Se o primeiro volume não for 0, ajusta esse volume e aguarda 2 segundos fixos.
-2. Começa a contar os segundos de **Esperar** e, ao mesmo tempo, manda o Echo falar o texto.
+1. Manda o Echo ajustar o primeiro volume (se não for 0) e falar o texto, **num único pedido** à Amazon.
+2. Ao mesmo tempo, começa a contar os segundos de **Esperar**.
 3. Quando a contagem termina, se **Voltar** não for 0, ajusta esse volume.
 
 O nó não sabe quando a fala termina: a contagem corre **junto com a fala**. Por isso, **Esperar** deve cobrir a duração da frase; se o volume mudar antes do fim, aumente o número. Uma fala nova com volume, ou um ajuste de volume pelo nó, no mesmo Echo cancela a volta pendente. Fazer Deploy ou reiniciar antes da volta também a cancela.
@@ -131,7 +131,7 @@ O nó não sabe quando a fala termina: a contagem corre **junto com a fala**. Po
 |---|---|
 | os dois volumes em 0 | só fala, sem mexer no volume |
 | Voltar em 0 | ajusta o volume e fala; não volta |
-| Volume em 0 e Voltar maior que 0 | não aguarda os 2 segundos: conta e fala ao mesmo tempo, e ajusta o volume no fim da contagem |
+| Volume em 0 e Voltar maior que 0 | só fala, conta ao mesmo tempo e ajusta o volume no fim da contagem |
 
 Volumes de 0 a 100 (0 = não mexer); espera de 0 a 3600 segundos.
 
