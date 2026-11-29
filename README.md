@@ -43,7 +43,7 @@ Ao adicionar o primeiro nó, clique no lápis do campo **Conta** e preencha:
 | Este IP | o IP ou nome do servidor do Node-RED, o mesmo que você usa no navegador |
 | Porta | porta do login (padrão 3456). Se o Node-RED roda em Docker, essa porta precisa estar publicada |
 | Arquivo do token | **obrigatório.** Caminho completo onde o login fica salvo, para os próximos serem automáticos (ex.: `/data/chave`). Precisa ficar em disco que sobrevive ao reinício (no Docker, um volume) |
-| Renovar (dias) | de quanto em quanto tempo renova o login (padrão 3) |
+| Renovar (dias) | de quanto em quanto tempo renova o login (padrão 3, máximo 24) |
 | User Agent | opcional |
 
 ### Primeiro login
@@ -58,7 +58,11 @@ O login fica salvo no arquivo do token e se renova sozinho.
 
 - Renova o token sem derrubar a sessão: o cookie atual segue em uso até o novo estar confirmado.
 - Se a internet estiver fora (por exemplo, o container sobe antes da rede), o estado fica `OFFLINE` e ela tenta de novo sozinha, com espera crescente (10 s até 5 min), sem limite.
-- Só pede login (`WAIT_PROXY`) quando a Amazon recusa o token três vezes seguidas, ou se não existir token.
+- Quem renova e decide é o nó: um token recusado nunca abre o login na hora.
+- Só pede login (`WAIT_PROXY`) quando a Amazon recusa o token três vezes seguidas e não há sessão funcionando, ou se não existir token.
+- Se a renovação for recusada com a sessão atual ainda funcionando, ela é mantida e o nó tenta de novo mais tarde.
+- Um comando recusado pela Amazon aparece como erro.
+- Guarda um histórico em `<arquivo>.historico.log` (quando caiu, por quê e como voltou, sem o token).
 - Grava o token com segurança e guarda a cópia anterior em `<arquivo>.bak`, usada se o principal estragar.
 - Confere a sessão a cada 5 minutos e renova ao detectar que caiu.
 - Os comandos esperam até 30 s a conta voltar, e repetem uma vez se a Amazon responder erro de autenticação.
