@@ -78,8 +78,7 @@ Os campos aparecem nesta ordem; **Dispositivo** é sempre o último.
 |---|---|
 | Tipo | Skill, Falar, Volume ou Comando; define os demais campos |
 | Nome | só um rótulo para você reconhecer o nó no fluxo (opcional) |
-| Conta | a conta Alexa usada pelo nó. O lápis cria ou edita uma conta |
-| Atualizar listas | as listas de Echos (e de skills, no tipo Skill) são carregadas ao abrir o nó; o botão carrega de novo. A conta precisa estar implantada e pronta |
+| Conta | a conta Alexa usada pelo nó. O lápis cria ou edita uma conta. As listas de Echos (e de skills) carregam ao abrir o nó, com a conta implantada e pronta; se não carregarem, aparece um aviso logo abaixo |
 | Skill, Texto, Volume ou Comando | o campo próprio do tipo escolhido (veja abaixo) |
 | Dispositivo | o Echo que vai executar a ação, escolhido numa lista |
 
@@ -91,12 +90,25 @@ Cada um desses campos tem um seletor de tipo de valor:
 |---|---|
 | caracteres (a z) | o valor fixo digitado (no Volume, o número) |
 | msg. | o nome de uma propriedade da mensagem, como `payload` ou `payload.texto`; o valor vem só dela e, se ela não existir, o nó dá erro |
+| modelo {{ }} | só em Texto e Comando: uma frase com dados da mensagem (veja abaixo) |
 
 Com **caracteres**, o valor é fixo e a mensagem só serve para disparar. Para receber o valor da mensagem, é preciso escolher **msg.** e informar a propriedade (por exemplo, `payload`). **Campo vazio dá erro.**
 
 Em todos os tipos, `msg.device` (serial ou nome do Echo) sobrescreve o **Dispositivo** do nó. A skill, o texto, o volume e o comando vêm sempre do que está configurado no nó.
 
 Todos os tipos devolvem em `msg.payload` um objeto com `ok: true` e os dados do que foi feito. Se algo falhar, o nó mostra o erro na etiqueta e dispara o erro do fluxo (dá para capturar com um nó *catch*).
+
+### Modelo {{ }}
+
+Monta uma frase com dados da mensagem, sem precisar de um nó *template* antes. Exemplo no Texto:
+
+`Olá {{payload.nome}}, faz {{payload.temp}} graus`
+
+Com `msg.payload = { nome: "Ana", temp: 28 }`, a Alexa fala "Olá Ana, faz 28 graus".
+
+- Cada `{{propriedade}}` é trocada pelo valor da mensagem: `{{payload}}`, `{{payload.temp}}`, `{{topic}}`. Escrever `{{msg.payload}}` ou usar três chaves também funciona.
+- O valor precisa ser texto, número ou booleano. Se a propriedade não existir (ou for um objeto), o nó dá erro e nada é enviado.
+- Só faz a troca de valores: não tem condições nem repetições como o nó *template*.
 
 ### Tipo Skill
 
