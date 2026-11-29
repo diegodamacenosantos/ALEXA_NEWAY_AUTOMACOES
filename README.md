@@ -118,13 +118,19 @@ Faz a Alexa **falar** um texto.
 | Texto | a frase que ela fala. **Vazio** = fala o `msg.payload` (texto, número ou booleano) |
 | Dispositivo | o Echo que vai falar |
 
-**Volume da fala.** A ordem é: ajusta o primeiro volume e fala; depois ajusta o volume de **voltar para**. A Amazon não avisa quando a fala termina, então o nó **estima a duração pelo tamanho do texto** (2 segundos mais 0,08 segundo por letra), soma os segundos de **esperar** e só então volta o volume. Como é uma estimativa, a volta pode adiantar ou atrasar um pouco; se cortar o fim da frase, aumente a espera. Uma fala nova com volume, ou um ajuste de volume pelo nó, no mesmo Echo cancela a volta pendente. Fazer Deploy ou reiniciar antes da volta também a cancela.
+**Volume da fala.** Quando o nó é acionado:
+
+1. Se o primeiro volume não for 0, ajusta esse volume e aguarda 2 segundos fixos.
+2. Começa a contar os segundos de **esperar** e, ao mesmo tempo, manda o Echo falar o texto.
+3. Quando a contagem termina, se **voltar para** não for 0, ajusta esse volume.
+
+O nó não sabe quando a fala termina: a contagem corre **junto com a fala**. Por isso, **esperar** deve cobrir a duração da frase; se o volume mudar antes do fim, aumente o número. Uma fala nova com volume, ou um ajuste de volume pelo nó, no mesmo Echo cancela a volta pendente. Fazer Deploy ou reiniciar antes da volta também a cancela.
 
 | Valores | O que acontece |
 |---|---|
 | os dois volumes em 0 | só fala, sem mexer no volume |
 | voltar para em 0 | ajusta o volume e fala; não volta |
-| primeiro volume em 0 e voltar para maior que 0 | fala no volume atual, espera e ajusta o volume no fim |
+| primeiro volume em 0 e voltar para maior que 0 | não aguarda os 2 segundos: conta e fala ao mesmo tempo, e ajusta o volume no fim da contagem |
 
 Volumes de 0 a 100 (0 = não mexer); espera de 0 a 3600 segundos.
 
