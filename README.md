@@ -115,23 +115,25 @@ Faz a Alexa **falar** um texto.
 
 | Campo | O que faz |
 |---|---|
-| Volume, Esperar, Voltar | volume antes de falar, segundos de espera depois da fala e volume para o qual voltar (veja abaixo) |
+| Volume (primeiro) | volume ajustado junto com a fala; 0 = não mexer |
 | Texto | a frase que ela fala. **Vazio** = fala o `msg.payload` (texto, número ou booleano) |
+| Esperar | segundos contados a partir do envio da fala |
+| Volume (segundo) | volume ajustado no fim da contagem; 0 = não mexer |
 | Dispositivo | o Echo que vai falar |
 
 **Volume da fala.** Quando o nó é acionado:
 
-1. Manda o Echo ajustar o primeiro volume (se não for 0) e falar o texto, **num único pedido** à Amazon.
+1. Manda o Echo ajustar o primeiro **Volume** (se não for 0) e falar o texto, **num único pedido** à Amazon.
 2. Ao mesmo tempo, começa a contar os segundos de **Esperar**.
-3. Quando a contagem termina, se **Voltar** não for 0, ajusta esse volume.
+3. Quando a contagem termina, se o segundo **Volume** não for 0, ajusta esse volume.
 
-O nó não sabe quando a fala termina: a contagem corre **junto com a fala**. Por isso, **Esperar** deve cobrir a duração da frase; se o volume mudar antes do fim, aumente o número. Uma fala nova com volume, ou um ajuste de volume pelo nó, no mesmo Echo cancela a volta pendente. Fazer Deploy ou reiniciar antes da volta também a cancela.
+O nó não sabe quando a fala termina: a contagem corre **junto com a fala**. Por isso, **Esperar** deve cobrir a duração da frase; se o volume mudar antes do fim, aumente o número. Uma fala nova com volume, ou um ajuste de volume pelo nó, no mesmo Echo cancela o ajuste pendente. Fazer Deploy ou reiniciar antes do ajuste também o cancela.
 
 | Valores | O que acontece |
 |---|---|
-| os dois volumes em 0 | só fala, sem mexer no volume |
-| Voltar em 0 | ajusta o volume e fala; não volta |
-| Volume em 0 e Voltar maior que 0 | só fala, conta ao mesmo tempo e ajusta o volume no fim da contagem |
+| os dois volumes em 0 | só fala, no volume atual do Echo |
+| segundo Volume em 0 | ajusta o primeiro volume e fala; não há ajuste no fim |
+| primeiro Volume em 0 e segundo maior que 0 | só fala, conta ao mesmo tempo e ajusta o volume no fim da contagem |
 
 Volumes de 0 a 100 (0 = não mexer); espera de 0 a 3600 segundos.
 
