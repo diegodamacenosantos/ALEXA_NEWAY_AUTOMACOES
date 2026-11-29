@@ -59,11 +59,10 @@ O login fica salvo no arquivo do token e se renova sozinho.
 - Renova o token sem derrubar a sessão: o cookie atual segue em uso até o novo estar confirmado.
 - Se a internet estiver fora (por exemplo, o container sobe antes da rede), o estado fica `OFFLINE` e ela tenta de novo sozinha, com espera crescente (10 s até 5 min), sem limite.
 - Quem renova e decide é o nó: um token recusado nunca abre o login na hora.
+- O único aviso no painel de depuração é quando é preciso fazer o login de novo (o endereço também aparece na etiqueta do nó).
 - Só pede login (`WAIT_PROXY`) quando a Amazon recusa o token três vezes seguidas e não há sessão funcionando, ou se não existir token.
 - Se a renovação for recusada com a sessão atual ainda funcionando, ela é mantida e o nó tenta de novo mais tarde.
 - Um comando recusado pela Amazon aparece como erro.
-- Guarda um histórico em `<arquivo>.historico.log` (quando caiu, por quê e como voltou, sem o token).
-- No histórico, cada comando que falha aparece com o tipo (volume, fala, skill ou comando de texto), o Echo, o tempo e o motivo. Respostas que chegam depois do limite de 20 s e avisos de nova tentativa da biblioteca (como limite de pedidos da Amazon) também são registrados. O texto falado não é gravado.
 - Grava o token com segurança e guarda a cópia anterior em `<arquivo>.bak`, usada se o principal estragar.
 - Guarda em `<arquivo>.ok` o último token com o qual a conta de fato ficou pronta.
 - Enquanto pede login, continua tentando sozinho os tokens salvos (5 minutos, 15 minutos e depois a cada hora). Se um funcionar, fecha o login e volta ao normal. Enquanto a página de login estiver em uso, as tentativas pausam (voltam depois de 10 minutos sem uso). Se a Amazon tiver revogado o acesso, o login continua sendo necessário.
