@@ -65,6 +65,8 @@ O login fica salvo no arquivo do token e se renova sozinho.
 - Guarda um histórico em `<arquivo>.historico.log` (quando caiu, por quê e como voltou, sem o token).
 - No histórico, cada comando que falha aparece com o tipo (volume, fala, skill ou comando de texto), o Echo, o tempo e o motivo. Respostas que chegam depois do limite de 20 s e avisos de nova tentativa da biblioteca (como limite de pedidos da Amazon) também são registrados. O texto falado não é gravado.
 - Grava o token com segurança e guarda a cópia anterior em `<arquivo>.bak`, usada se o principal estragar.
+- Guarda em `<arquivo>.ok` o último token com o qual a conta de fato ficou pronta.
+- Enquanto pede login, continua tentando sozinho os tokens salvos (5 minutos, 15 minutos e depois a cada hora). Se um funcionar, fecha o login e volta ao normal. Enquanto a página de login estiver em uso, as tentativas pausam (voltam depois de 10 minutos sem uso). Se a Amazon tiver revogado o acesso, o login continua sendo necessário.
 - Confere a sessão a cada 5 minutos e renova ao detectar que caiu.
 - Os comandos esperam até 30 s a conta voltar, e repetem uma vez se a Amazon responder erro de autenticação.
 - Estados: `INIT`, `READY`, `OFFLINE`, `ERROR`, `WAIT_PROXY`.
@@ -200,4 +202,4 @@ Antes de remover o pacote, apague tudo que o usa:
 
 ## Segurança
 
-O login (token) fica no arquivo que você indicou em **Arquivo do token**. Quem tem acesso a essa pasta ou ao editor do Node-RED consegue controlar seus Echos. Proteja o administrador do Node-RED com senha se ele estiver exposto na rede, e não publique esse arquivo.
+O login (token) fica no arquivo que você indicou em **Arquivo do token** e nas cópias ao lado dele (`.bak` e `.ok`). Quem tem acesso a essa pasta ou ao editor do Node-RED consegue controlar seus Echos. Proteja o administrador do Node-RED com senha se ele estiver exposto na rede, e não publique esse arquivo.
