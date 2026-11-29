@@ -88,11 +88,12 @@ Cada um desses campos tem um seletor de tipo de valor:
 
 | Seletor | O que o campo vale |
 |---|---|
-| caracteres (a z) | o valor fixo digitado (no Volume, o número) |
+| caracteres (a z) | só em Texto e Comando: o texto fixo digitado |
+| números (0 9) | só no Volume: o número fixo digitado |
 | msg. | o nome de uma propriedade da mensagem, como `payload` ou `payload.texto`; o valor vem só dela e, se ela não existir, o nó dá erro |
 | modelo {{ }} | só em Texto e Comando: uma frase com dados da mensagem (veja abaixo) |
 
-Com **caracteres**, o valor é fixo e a mensagem só serve para disparar. Para receber o valor da mensagem, é preciso escolher **msg.** e informar a propriedade (por exemplo, `payload`). **Campo vazio dá erro.**
+Com **caracteres** ou **números**, o valor é fixo e a mensagem só serve para disparar. Para receber o valor da mensagem, é preciso escolher **msg.** e informar a propriedade (por exemplo, `payload`). **Campo vazio dá erro.**
 
 Em todos os tipos, `msg.device` (serial ou nome do Echo) sobrescreve o **Dispositivo** do nó. A skill, o texto, o volume e o comando vêm sempre do que está configurado no nó.
 
@@ -201,7 +202,7 @@ Baixe o `.tgz` atual e instale do mesmo jeito (Gerenciar paleta, Instalar, envia
 
 **Atalhos de mensagem retirados:** `msg.text`, `msg.volume` e `msg.skill` não são mais lidos. Para texto, volume ou comando vindos da mensagem, use o seletor **msg.** no campo.
 
-**Campo vazio e opção números retirados:** o campo vazio não lê mais o `msg.payload`. Em cada nó que usava o campo vazio, escolha **msg.** e informe `payload`.
+**Campo vazio:** ele não lê mais o `msg.payload`. A opção números saiu de Texto e Comando; no Volume ficam só números e `msg.`. Em cada nó que usava o campo vazio, escolha **msg.** e informe `payload`.
 
 ## Desinstalar
 
