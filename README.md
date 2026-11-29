@@ -89,13 +89,12 @@ Cada um desses campos tem um seletor de tipo de valor:
 
 | Seletor | O que o campo vale |
 |---|---|
-| caracteres (a z) | o texto digitado |
-| números (0 9) | o número digitado |
+| caracteres (a z) | o valor fixo digitado (no Volume, o número) |
 | msg. | o nome de uma propriedade da mensagem, como `payload` ou `payload.texto`; o valor vem só dela e, se ela não existir, o nó dá erro |
 
-Campo **vazio** = o valor vem do `msg.payload`. Campo preenchido com caracteres ou números = valor fixo, e a mensagem só serve para disparar.
+Com **caracteres**, o valor é fixo e a mensagem só serve para disparar. Para receber o valor da mensagem, é preciso escolher **msg.** e informar a propriedade (por exemplo, `payload`). **Campo vazio dá erro.**
 
-Em todos os tipos, `msg.device` (serial ou nome do Echo) sobrescreve o **Dispositivo** do nó. A skill, o texto, o volume e o comando vêm sempre do que está configurado no nó (com o campo vazio, do `msg.payload`).
+Em todos os tipos, `msg.device` (serial ou nome do Echo) sobrescreve o **Dispositivo** do nó. A skill, o texto, o volume e o comando vêm sempre do que está configurado no nó.
 
 Todos os tipos devolvem em `msg.payload` um objeto com `ok: true` e os dados do que foi feito. Se algo falhar, o nó mostra o erro na etiqueta e dispara o erro do fluxo (dá para capturar com um nó *catch*).
 
@@ -117,7 +116,7 @@ Faz a Alexa **falar** um texto.
 | Campo | O que faz |
 |---|---|
 | Volume (primeiro) | volume ajustado junto com a fala; 0 = não mexer |
-| Texto | a frase que ela fala. **Vazio** = fala o `msg.payload` (texto, número ou booleano) |
+| Texto | a frase que ela fala: valor fixo ou, com **msg.**, a propriedade da mensagem (texto, número ou booleano) |
 | Esperar | segundos contados a partir do envio da fala |
 | Volume (segundo) | volume ajustado no fim da contagem; 0 = não mexer |
 | Dispositivo | o Echo que vai falar |
@@ -146,7 +145,7 @@ Ajusta o volume do Echo, de 1 a 100.
 
 | Campo | O que faz |
 |---|---|
-| Volume | número de 1 a 100. **Vazio** = usa o `msg.payload` (número ou texto numérico, arredondado) |
+| Volume | número de 1 a 100: valor fixo ou, com **msg.**, a propriedade da mensagem (número ou texto numérico, arredondado) |
 | Dispositivo | o Echo que muda de volume |
 
 - **Erro:** valor fora de 1 a 100 (inclusive 0) ou que não seja número.
@@ -158,16 +157,16 @@ Envia um **comando de texto** à Alexa, como se você falasse com ela ("tocar m�
 
 | Campo | O que faz |
 |---|---|
-| Comando | o texto do comando. **Vazio** = usa o `msg.payload` |
+| Comando | o texto do comando: valor fixo ou, com **msg.**, a propriedade da mensagem |
 | Dispositivo | o Echo que recebe o comando |
 
 - **Saída:** `{ ok, device, command }`.
 
 ## Exemplos
 
-- **Parar a Alexa:** um *inject* com o texto `parar` ligado a um nó Alexa do tipo Comando com o campo vazio.
-- **Ajustar o volume:** um *inject* numérico `40` ligado a um nó Alexa do tipo Volume com o campo vazio.
-- **Avisar por voz:** uma *function* com `msg.payload = "A porta abriu"` ligada a um nó Alexa do tipo Falar com o campo vazio.
+- **Parar a Alexa:** um *inject* com o texto `parar` ligado a um nó Alexa do tipo Comando com o campo em **msg.** `payload`.
+- **Ajustar o volume:** um *inject* numérico `40` ligado a um nó Alexa do tipo Volume com o campo em **msg.** `payload`.
+- **Avisar por voz:** uma *function* com `msg.payload = "A porta abriu"` ligada a um nó Alexa do tipo Falar com o Texto em **msg.** `payload`.
 - **Abrir uma skill:** um nó Alexa do tipo Skill com a skill e o Echo escolhidos nas listas, ligado a um *inject*.
 
 ## Problemas comuns
@@ -177,7 +176,7 @@ Envia um **comando de texto** à Alexa, como se você falasse com ela ("tocar m�
 | `conta nao pronta: WAIT_PROXY` | falta fazer o login (veja Primeiro login) |
 | `conta nao pronta: OFFLINE` | sem internet; a conta tenta de novo sozinha |
 | `dispositivo nao definido` | escolha o Echo no nó |
-| `comando vazio` / `texto vazio` | preencha o nó ou envie `msg.payload` |
+| `comando vazio` / `texto vazio` | preencha o nó, ou escolha **msg.** e confira se a mensagem tem a propriedade |
 | `volume de 1 a 100` | valor inválido |
 | `sem conta` | o nó não tem conta escolhida |
 | Editor mostra o nó como era antes da atualização | reiniciar o Node-RED |
@@ -188,7 +187,9 @@ Baixe o `.tgz` atual e instale do mesmo jeito (Gerenciar paleta, Instalar, envia
 
 **Quem usa a versão antiga, com vários nós na paleta** (set skills, set text, set volume, set comando, set status): o nó único não reconhece os nós antigos. Antes de atualizar, faça uma cópia dos fluxos, apague os nós antigos e, depois de atualizar, recrie-os com o nó **Alexa** escolhendo o Tipo. O antigo "set status" não existe mais.
 
-**Atalhos de mensagem retirados:** `msg.text`, `msg.volume` e `msg.skill` não são mais lidos. Para texto ou volume vindos da mensagem, use o seletor **msg.** no campo, ou deixe o campo vazio e envie em `msg.payload`.
+**Atalhos de mensagem retirados:** `msg.text`, `msg.volume` e `msg.skill` não são mais lidos. Para texto, volume ou comando vindos da mensagem, use o seletor **msg.** no campo.
+
+**Campo vazio e opção números retirados:** o campo vazio não lê mais o `msg.payload`. Em cada nó que usava o campo vazio, escolha **msg.** e informe `payload`.
 
 ## Desinstalar
 
